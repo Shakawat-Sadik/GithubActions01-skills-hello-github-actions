@@ -6,5 +6,11 @@ permissions:
   pull-requests: write
 jobs:
   welcome:
-    name: Post welcome comment
+    name: Post welcome comment job
     runs-on: ubuntu-latest
+    steps:
+      - run: gh pr comment "$PR_URL" --body "Welcome to the welcome repo"
+        env:
+          GITHUB_TOKEN: ${{secret.GITHUB_TOKEN}}
+          PR_URL: ${{github.event.pull_request.html_url}
+        
